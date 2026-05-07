@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no"/>
+<title>Ludo King – Classic Board Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SETUP SCREEN -->
+<div id="screen-setup" class="screen active">
+  <div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+  <div class="setup-card">
+    <div class="logo">
+      <div class="logo-dice">🎲</div>
+      <h1>LUDO KING</h1>
+      <p class="logo-sub">Classic Board Game</p>
+    </div>
+    <section class="setup-section">
+      <h2>Number of Players</h2>
+      <div class="count-btns" id="count-btns">
+        <button class="count-btn active" data-n="2">2 Players</button>
+        <button class="count-btn" data-n="3">3 Players</button>
+        <button class="count-btn" data-n="4">4 Players</button>
+      </div>
+    </section>
+    <section class="setup-section">
+      <h2>Player Names</h2>
+      <div id="player-rows"></div>
+    </section>
+    <section class="setup-section">
+      <h2>Game Rules</h2>
+      <div class="rules-grid">
+        <label class="toggle-row"><input type="checkbox" id="opt-extra-turn" checked/><span class="tog"></span>Extra turn on 6</label>
+        <label class="toggle-row"><input type="checkbox" id="opt-capture" checked/><span class="tog"></span>Capture sends home</label>
+        <label class="toggle-row"><input type="checkbox" id="opt-safe" checked/><span class="tog"></span>Safe zones (★)</label>
+        <label class="toggle-row"><input type="checkbox" id="opt-sound" checked/><span class="tog"></span>Sound effects</label>
+      </div>
+    </section>
+    <button id="start-btn" class="start-btn">🎮 Start Game</button>
+  </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="screen-game" class="screen">
+  <div class="game-wrap">
+    <div class="hud">
+      <button class="hud-btn" id="btn-menu">☰</button>
+      <div class="turn-info"><span class="turn-dot" id="turn-dot"></span><span id="turn-label">Loading…</span></div>
+      <button class="hud-btn" id="btn-sound">🔊</button>
+    </div>
+    <div class="scorebar" id="scorebar"></div>
+    <div class="board-wrap">
+      <canvas id="board" width="540" height="540"></canvas>
+      <div id="token-layer"></div>
+    </div>
+    <div class="dice-panel">
+      <div class="dice-box" id="dice-box"><span class="dice" id="dice">🎲</span></div>
+      <p class="dice-info" id="dice-info">Tap dice to roll</p>
+      <p class="move-hint" id="move-hint"></p>
+    </div>
+  </div>
+</div>
+
+<!-- PAUSE OVERLAY -->
+<div id="overlay-menu" class="overlay hidden">
+  <div class="modal">
+    <h2>⏸ Paused</h2>
+    <button class="modal-btn" id="btn-resume">▶ Resume</button>
+    <button class="modal-btn" id="btn-restart">🔄 Restart</button>
+    <button class="modal-btn danger" id="btn-exit">🏠 Main Menu</button>
+  </div>
+</div>
+
+<!-- WIN OVERLAY -->
+<div id="overlay-win" class="overlay hidden">
+  <div class="modal win-modal">
+    <div class="trophy-anim">🏆</div>
+    <h2 id="win-title">Wins!</h2>
+    <div class="win-badge" id="win-badge"></div>
+    <div id="standings"></div>
+    <button class="modal-btn" id="btn-play-again">🔄 Play Again</button>
+    <button class="modal-btn" id="btn-win-exit">🏠 Main Menu</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
